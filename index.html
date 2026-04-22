@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aryasatya | Narrative Portfolio</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+  </head>
+  <body>
+    <div class="cursor-follower"></div>
+    
+    <!-- Canvas untuk berbagai efek -->
+    <canvas id="particleCanvas"></canvas>
+    <canvas id="effectCanvas"></canvas>
+    <canvas id="sunCanvas"></canvas>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="myBar"></div>
+    </div>
+
+    <!-- Effect Toggle Panel -->
+    <div class="effect-panel">
+      <button class="effect-toggle" id="effectToggleBtn" title="Toggle Effects Panel">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+      </button>
+      <div class="effect-controls" id="effectControls">
+        <h4>Atmosfer</h4>
+        <div class="effect-buttons">
+          <button class="effect-btn active" data-effect="rain" title="Hujan">
+            <i class="fa-solid fa-cloud-rain"></i>
+          </button>
+          <button class="effect-btn" data-effect="snow" title="Salju">
+            <i class="fa-regular fa-snowflake"></i>
+          </button>
+          <button class="effect-btn" data-effect="leaves" title="Daun">
+            <i class="fa-solid fa-leaf"></i>
+          </button>
+          <button class="effect-btn" data-effect="stars" title="Bintang">
+            <i class="fa-regular fa-star"></i>
+          </button>
+          <button class="effect-btn" data-effect="sun" title="Sinar Matahari">
+            <i class="fa-regular fa-sun"></i>
+          </button>
+          <button class="effect-btn" data-effect="fog" title="Kabut">
+            <i class="fa-solid fa-smog"></i>
+          </button>
+          <button class="effect-btn" data-effect="fireflies" title="Kunang-kunang">
+            <i class="fa-solid fa-fire"></i>
+          </button>
+        </div>
+        <div class="effect-slider">
+          <label><i class="fa-solid fa-gauge-high"></i> Intensitas</label>
+          <input type="range" id="intensitySlider" min="0.3" max="2" step="0.1" value="1">
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Dots -->
+    <div class="nav-dots">
+      <div class="dot active" data-index="0"></div>
+      <div class="dot" data-index="1"></div>
+      <div class="dot" data-index="2"></div>
+      <div class="dot" data-index="3"></div>
+      <div class="dot" data-index="4"></div>
+      <div class="dot" data-index="5"></div>
+    </div>
+
+    <main id="main-container">
+      <section class="scene" id="scene-1">
+        <div class="content">
+          <p class="sub-text">01. Prologue</p>
+          <h1 class="hero-text">
+            Membangun dunia melalui baris kode dan keteraturan.
+          </h1>
+          <p class="scroll-hint">Scroll untuk melihat narasi</p>
+        </div>
+      </section>
+
+      <section class="scene" id="scene-2">
+        <div class="content profile-box">
+          <p class="sub-text">02. The Architect</p>
+          <h2 class="name-display">
+            Aryasatya <span class="accent">N. Utama</span>
+          </h2>
+          <div class="bio-grid">
+            <div class="bio-item">
+              <span class="label">Identitas</span>
+              <p>
+                Dikenal sebagai <strong>Arya</strong>. Lahir di Bogor, 22
+                Oktober 2010.
+              </p>
+            </div>
+            <div class="bio-item">
+              <span class="label">Dunia</span>
+              <p>
+                Menjelajahi <strong>Programming</strong>,
+                <strong>Estetika</strong>, dan <strong>Kehidupan</strong>.
+              </p>
+            </div>
+          </div>
+          <p class="quote">
+            "The modern era is nothing but a counterfeit. Everything you make,
+            everything you build—it is all just a pale imitation of my
+            treasures."
+          </p>
+        </div>
+      </section>
+
+      <section class="scene" id="scene-3">
+        <div class="content">
+          <p class="sub-text">03. Artifacts</p>
+          <h2 class="section-title">Eksplorasi Digital</h2>
+          <div class="project-grid">
+            <div class="project-item interactive-card" data-type="library">
+              <div class="image-placeholder">
+                <i class="fa-solid fa-book"></i>
+                <div class="iframe-wrapper">
+                  <div class="preview-placeholder">
+                    <i class="fa-solid fa-database"></i>
+                    <h4>Library System</h4>
+                    <p>Sistem manajemen perpustakaan digital</p>
+                    <span class="coming-soon">Demo Coming Soon</span>
+                  </div>
+                </div>
+              </div>
+              <h3>Web Perpustakaan</h3>
+              <p>
+                Sistem manajemen perpustakaan berbasis Laravel yang efisien.
+              </p>
+              <a href="#" class="btn-project" onclick="alert('Demo sedang dalam pengembangan!')">Lihat Projek</a>
+            </div>
+
+            <div class="project-item interactive-card" data-type="prayer">
+              <div class="image-placeholder">
+                <i class="fa-solid fa-mosque"></i>
+                <div class="iframe-wrapper">
+                  <iframe
+                    src="https://aryasatz.github.io/Jadwal-sholat-binaqurani/"
+                    scrolling="no"
+                    title="Jadwal Sholat Preview"
+                  ></iframe>
+                </div>
+              </div>
+              <h3>Web Jadwal Sholat</h3>
+              <p>
+                Web penyedia informasi waktu ibadah yang sinkron dengan API.
+              </p>
+              <a
+                href="https://aryasatz.github.io/Jadwal-sholat-binaqurani/"
+                class="btn-project"
+                target="_blank"
+                >Lihat Projek</a
+              >
+            </div>
+
+            <div class="project-item interactive-card" data-type="wokwi">
+              <div class="image-placeholder">
+                <i class="fa-solid fa-microchip"></i>
+                <div class="iframe-wrapper">
+                  <iframe
+                    src="https://wokwi.com/projects/414408542926078977"
+                    scrolling="no"
+                    title="Wokwi Project Preview"
+                  ></iframe>
+                </div>
+              </div>
+              <h3>Simulasi Arduino</h3>
+              <p>
+                Simulasi rangkaian elektronika dan mikrokontroler interaktif.
+              </p>
+              <a
+                href="https://wokwi.com/projects/414408542926078977"
+                class="btn-project"
+                target="_blank"
+                >Lihat Projek</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" id="scene-4">
+        <div class="content">
+          <p class="sub-text">04. Mastery</p>
+          <h2>Tech & Skills</h2>
+          <div class="skills-icons">
+            <div class="skill-card">
+              <i class="fa-brands fa-html5"></i><span>HTML5</span>
+            </div>
+            <div class="skill-card">
+              <i class="fa-brands fa-css3-alt"></i><span>CSS3</span>
+            </div>
+            <div class="skill-card">
+              <i class="fa-brands fa-js"></i><span>JavaScript</span>
+            </div>
+            <div class="skill-card">
+              <i class="fa-brands fa-laravel"></i><span>Laravel</span>
+            </div>
+            <div class="skill-card">
+              <i class="fa-brands fa-php"></i><span>PHP</span>
+            </div>
+            <div class="skill-card">
+              <i class="fa-brands fa-git-alt"></i><span>Git</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" id="scene-5">
+        <div class="content">
+          <p class="sub-text">05. The Goal</p>
+          <h2>Future Milestones</h2>
+          <div class="milestone-container">
+            <div class="milestone-card">
+              <span class="year">2026</span>
+              <p>Memasuki gerbang SMA.</p>
+            </div>
+            <div class="milestone-card highlight">
+              <span class="year">Goal</span>
+              <p>
+                Chasing excellence in science and engineering. KAIST, I'm coming
+                for you.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" id="scene-6">
+        <div class="content">
+          <h2 class="hero-text">
+            Mari berkolaborasi menciptakan harmoni baru.
+          </h2>
+          <a
+            href="https://www.instagram.com/onceuponaphamz/"
+            class="cta-button magnetic"
+            target="_blank"
+            >Sapa Arya di Sini</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <div class="preview-overlay" id="previewOverlay">
+      <div class="preview-box">
+        <div class="preview-visual" id="pVisual"></div>
+        <div class="preview-text">
+          <h4 id="pTitle">Title</h4>
+          <p id="pDesc">Description</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
